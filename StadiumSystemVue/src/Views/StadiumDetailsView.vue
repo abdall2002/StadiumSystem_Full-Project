@@ -47,7 +47,7 @@ const handleReserve = async () => {
     if (response.data === true) {
       router.push(`/stadiums/${stadium.value.id}/reserve`);
     } else {
-      alert("⚠️ Please login first to make a reservation.");
+      alert(" Please login first to make a reservation.");
       router.push("/login");
     }
   } catch (error) {

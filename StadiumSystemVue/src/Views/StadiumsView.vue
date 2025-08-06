@@ -24,7 +24,7 @@
               :src="stadium.imageUrl || defaultImage"
               class="card-img-top"
               :alt="stadium.name"
-              style="object-fit: cover; height: 200px;"
+              style="object-fit: cover; height: 200px"
             />
             <div class="card-body text-center">
               <h5 class="card-title">{{ stadium.name }}</h5>
