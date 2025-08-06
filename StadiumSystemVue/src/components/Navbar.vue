@@ -13,18 +13,15 @@
       </button>
 
       <div class="collapse navbar-collapse" id="navbarNav">
-        <!-- ✅ روابط القسم الأيسر -->
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
             <router-link class="nav-link" to="/">All Stadiums</router-link>
           </li>
 
-          <!-- روابط خاصة بالمستخدم -->
           <li v-if="auth.isAuthenticated && !auth.isAdmin" class="nav-item">
             <router-link class="nav-link" to="/my-reservations">My Reservations</router-link>
           </li>
 
-          <!-- روابط خاصة بالمدير -->
           <li v-if="auth.isAuthenticated && auth.isAdmin" class="nav-item">
             <router-link class="nav-link" to="/manage-stadiums">Manage Stadiums</router-link>
           </li>
@@ -34,7 +31,6 @@
           </li>
         </ul>
 
-        <!-- ✅ روابط القسم الأيمن (Login / Logout) -->
         <ul class="navbar-nav mb-2 mb-lg-0">
           <template v-if="auth.isAuthenticated">
             <li class="nav-item d-flex align-items-center text-light me-2">
@@ -62,7 +58,7 @@
 <script setup>
 import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '@/store/auth' // تأكد من المسار الصحيح
+import { useAuthStore } from '@/store/auth'
 
 const router = useRouter()
 const auth = useAuthStore()

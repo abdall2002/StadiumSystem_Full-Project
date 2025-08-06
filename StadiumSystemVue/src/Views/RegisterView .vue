@@ -23,7 +23,7 @@
 
 <script setup>
 import { ref } from "vue";
-import api from "@/api"; // تأكد أن المسار صحيح
+import api from "@/api"; 
 import { useRouter } from "vue-router";
 
 const name = ref("");
@@ -42,12 +42,10 @@ const register = async () => {
       password: password.value,
     });
 
-    // إذا تم تسجيل الدخول تلقائياً بعد التسجيل:
     if (response.data.token) {
       localStorage.setItem("token", response.data.token);
       router.push("/");
     } else {
-      // إذا التسجيل فقط بدون تسجيل دخول:
       router.push("/login");
     }
 

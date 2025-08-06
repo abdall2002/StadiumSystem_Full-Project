@@ -1,4 +1,3 @@
-// stores/authStore.ts
 import { defineStore } from 'pinia'
 import axios from 'axios'
 
@@ -15,14 +14,13 @@ export const useAuthStore = defineStore('auth', {
           userName: username,
           password: password,
         }, {
-          withCredentials: true // مهم إذا كنت تستخدم AllowCredentials
+          withCredentials: true 
         })
 
         this.token = response.data.token
         this.isAuthenticated = true
         localStorage.setItem('token', this.token)
 
-        // تحميل بيانات المستخدم (اختياري)
         await this.fetchCurrentUser()
       } catch (error) {
         console.error('Login error:', error)

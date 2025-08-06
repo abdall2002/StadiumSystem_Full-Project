@@ -10,20 +10,19 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ?? ??????? ?????? ????????
 var connectionString = builder.Configuration.GetConnectionString("StatiumConnection")
     ?? throw new InvalidOperationException("Connection string 'StatiumConnection' not found.");
 
 builder.Services.AddDbContext<StadiumDbContext>(options =>
     options.UseSqlServer(connectionString));
 
-// ?? ????? ?????? Identity
+/// Add Identity
 builder.Services.AddIdentity<User, IdentityRole>(options =>
     options.SignIn.RequireConfirmedAccount = false)
     .AddEntityFrameworkStores<StadiumDbContext>()
     .AddDefaultTokenProviders();
 
-// ? ????? JWT Authentication
+// JWT Authentication
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(opt =>
     {
@@ -41,13 +40,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-// ?? ??????? ??????
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 builder.Services.AddAutoMapper(typeof(Program));
 builder.Services.AddTransient<IEmailSender, EmailSender>();
 
-// ? ????? CORS
+/// Add  CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowVueApp", policy =>
@@ -62,14 +60,12 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Seed Roles/Admin
 using (var scope = app.Services.CreateScope())
 {
     var services = scope.ServiceProvider;
     await DbInitializer.SeedRolesAndAdminAsync(services);
 }
 
-// Middleware
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
@@ -81,7 +77,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
-app.UseCors("AllowVueApp"); // ?? ???? ??? UseAuthentication
+app.UseCors("AllowVueApp");
 app.UseAuthentication();
 app.UseAuthorization();
 

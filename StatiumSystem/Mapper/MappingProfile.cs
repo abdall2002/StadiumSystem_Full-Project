@@ -18,7 +18,7 @@ namespace StadiumSystem.Model
             CreateMap<Reservation, ReservationDTO>();
             CreateMap<Reservation, ReservationViewDTO>()
                .ForMember(dest => dest.StadiumName, opt => opt.MapFrom(src => src.Stadium.Name))
-               .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.UserName)); // ✅ إضافة هذه السطر
+               .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.UserName)); 
             CreateMap<Reservation, ReservationFullViewDTO>()
                .ForMember(dest => dest.StadiumName, opt => opt.MapFrom(src => src.Stadium.Name))
                .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.UserName));

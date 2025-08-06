@@ -31,7 +31,6 @@ namespace StatiumSystem.Controllers
             _roleManager = roleManager;
         }
 
-        // ✅ تسجيل مستخدم جديد
         [HttpPost("register")]
         public async Task<IActionResult> Register([FromBody] RegisterDto model)
         {
@@ -51,7 +50,6 @@ namespace StatiumSystem.Controllers
             if (!result.Succeeded)
                 return BadRequest(new { message = string.Join(", ", result.Errors.Select(e => e.Description)) });
 
-            // يمكنك تعيين Role إذا أردت:
             // await _userManager.AddToRoleAsync(user, "User");
 
             var authClaims = new List<Claim>
@@ -70,7 +68,6 @@ namespace StatiumSystem.Controllers
             });
         }
 
-        // ✅ تسجيل الدخول
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginDto model)
         {
@@ -99,7 +96,6 @@ namespace StatiumSystem.Controllers
             });
         }
 
-        // ✅ التحقق من المستخدم الحالي
         [HttpGet]
         [Authorize]
         public async Task<IActionResult> GetCurrentUser()
@@ -118,14 +114,12 @@ namespace StatiumSystem.Controllers
             });
         }
 
-        // ✅ تسجيل الخروج (رمزي فقط، لأن JWT لا يمكن إبطاله من السيرفر)
         [HttpPost("logout")]
         public IActionResult Logout()
         {
             return Ok(new { message = "Logged out" });
         }
 
-        // 🔐 توليد التوكن
         private JwtSecurityToken GenerateToken(IEnumerable<Claim> claims)
         {
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));

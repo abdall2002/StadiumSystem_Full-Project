@@ -34,7 +34,6 @@
 
                         @if (User.Identity.IsAuthenticated)
                         {
-                            @* يظهر للمستخدم العادي فقط *@
                             @if (!User.IsInRole("Admin"))
                             {
                                 <li class="nav-item">
@@ -42,7 +41,6 @@
                                 </li>
                             }
 
-                            @* يظهر للأدمن فقط *@
                             @if (User.IsInRole("Admin"))
                             {
                                 <li class="nav-item">

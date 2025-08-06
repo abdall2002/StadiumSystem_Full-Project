@@ -24,7 +24,6 @@ const routes = [
     component: RegisterView 
   },
 
-  // باقي الصفحات هنا
 ];
 
 const router = createRouter({

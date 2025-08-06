@@ -47,7 +47,6 @@ export const useAuthStore = defineStore('auth', () => {
     if (savedToken) {
       token.value = savedToken
       isAuthenticated.value = true
-      // يمكنك لاحقًا فك التوكن JWT لاستخراج البيانات مثل isAdmin و userName
     }
   }
 

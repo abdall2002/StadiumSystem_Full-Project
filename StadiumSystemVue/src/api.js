@@ -3,8 +3,7 @@ import { useAuthStore } from '@/store/auth'
 
 const api = axios.create({
     baseURL: 'https://localhost:7279',
-  withCredentials: true, // ضروري لجلب الكوكيز للتحقق من المصادقة
-
+  withCredentials: true, 
 });
 
 api.interceptors.request.use(config => {
